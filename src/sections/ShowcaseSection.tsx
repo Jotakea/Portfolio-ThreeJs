@@ -83,7 +83,7 @@ const ShowcaseSection = () => {
                     {/* RIGHT */}
                     <div className="project-list-wrapper overflow-hidden">
                         <div className="project" ref={project2Ref}>
-                            <div className="image-wrapper bg-[#ECCD77]">
+                            <div className="image-wrapper bg-[#C0EAFF]">
                                 <img
                                     src={project2?.imgPath}
                                     alt={project2?.title}

@@ -41,32 +41,36 @@ const counterItems = [
 ];
 
 const projects = [
+
+{
+  id: 1,
+  title: "GuestClic – Smart Hospitality Platform",
+  imgPath: "/images/project4.png",
+  description: "An AI-powered SaaS hospitality platform that transforms the hotel guest experience through QR-based access to services without requiring an application download. Guests can submit requests, place orders, contact reception, and receive assistance, while hotel administrators manage operations, guests, and performance through a centralized dashboard.",
+  link: "https://github.com/",
+  backgroundColor: "bg-[#E5F0FF]",
+  iconLists: [
+    "/images/logos/react.png",
+    "/images/logos/node.png",
+    "/images/logos/mongodb.png",
+    "/images/logos/docker.png",
+    "/images/logos/git.svg",
+  ],
+},
+
   {
-    id: 1,
+    id: 2,
     title: "Time and Employee Management Application",
     imgPath: "/images/project1.png",
     description: "An application that allows employees to clock in and out, manage their schedules, and submit complaints, while enabling employers to monitor attendance, track performance, and oversee workforce activities.",
     link: "https://github.com/",
-    backgroundColor: "bg-[#FFEFDB]",
+    backgroundColor: "bg-[#C0EAFF]",
     iconLists: [
       "/images/logos/react.png",
       "/images/logos/django.svg",
       "/images/logos/Postgre.png",
       "/images/logos/git.svg",
       "/images/logos/docker.png",
-    ],
-  },
-  {
-    id: 2,
-    title: "Wedding Band Reservation Application",
-    imgPath: "/images/project2.png",
-    description: "An application that allows users to book wedding bands, manage their reservations, and submit complaints, while enabling employers to monitor attendance, track performance, and oversee workforce activities.",
-    link: "https://github.com/",
-    backgroundColor: "image-timeline-wrapper bg-[#ECCD77]",
-    iconLists: [
-      "/images/logos/react.png",
-      "/images/logos/node.png",
-      "/images/logos/git.svg",
     ],
   },
   {
@@ -301,6 +305,34 @@ const techStackIcons = [
 ];
 
 const expCards = [
+  {
+    review: "Mohamed demonstrated strong full-stack development skills and a proactive approach to problem-solving, contributing to the development of an AI-powered hospitality platform that streamlines hotel operations and enhances the guest experience.",
+    imgPath: "/images/logos/work/ipact.png",
+    logoPath: "/images/logos/work/ip.png",
+    title: "Full-Stack Developer Intern, IPACT Consult",
+    date: "February 2026 - August 2026",
+    responsibilities: [
+      "Developed GuestClic, a QR-based SaaS hospitality platform enabling guests to access hotel services, submit requests, and interact with hotel staff without installing an application.",
+      "Designed and implemented responsive frontend interfaces and RESTful APIs using React, Node.js, and Express, supported by MongoDB.",
+      "Integrated AI-powered features using Gemini, Groq, and Ollama, implementing a Retrieval-Augmented Generation (RAG) approach to enhance guest interactions.",
+      "Implemented authentication, role-based access control (RBAC), and real-time communication using JWT and Socket.IO.",
+      "Collaborated within an Agile/Scrum team to design, develop, and deliver platform features across guest-facing and administrative applications."
+    ],
+    skills: [
+      "React",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JavaScript",
+      "REST APIs",
+      "Socket.IO",
+      "JWT",
+      "AI Integration",
+      "RAG",
+      "Git",
+      "Agile/Scrum"
+    ]
+  },
   {
     review: "Mohamed brought creativity and technical expertise to the team, significantly improving our frontend performance. His work has been invaluable in delivering faster experiences.",
     imgPath: "/images/logos/work/3sspring.png",
