@@ -27,4 +27,5 @@ export function Computer(props: React.JSX.IntrinsicElements['group']) {
   )
 }
 
+useGLTF.setDecoderPath('/draco/')
 useGLTF.preload('/models/computer-optimized-transformed.glb')

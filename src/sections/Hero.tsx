@@ -12,6 +12,7 @@ const Hero = () => {
     const [showHeroExperience, setShowHeroExperience] = useState(false);
 
     useEffect(() => {
+        let frameId = 0;
         let idleId: number | undefined;
         let timeoutId: number | undefined;
         let cancelled = false;
@@ -20,29 +21,19 @@ const Hero = () => {
             if (!cancelled) setShowHeroExperience(true);
         };
 
-        const scheduleExperience = () => {
+        frameId = window.requestAnimationFrame(() => {
             if (cancelled) return;
 
-            timeoutId = window.setTimeout(() => {
-                if (cancelled) return;
-
-                if (typeof window.requestIdleCallback === "function") {
-                    idleId = window.requestIdleCallback(mountExperience, { timeout: 2000 });
-                } else {
-                    mountExperience();
-                }
-            }, 2500);
-        };
-
-        if (document.readyState === "complete") {
-            scheduleExperience();
-        } else {
-            window.addEventListener("load", scheduleExperience, { once: true });
-        }
+            if (typeof window.requestIdleCallback === "function") {
+                idleId = window.requestIdleCallback(mountExperience, { timeout: 300 });
+            } else {
+                timeoutId = window.setTimeout(mountExperience, 100);
+            }
+        });
 
         return () => {
             cancelled = true;
-            window.removeEventListener("load", scheduleExperience);
+            window.cancelAnimationFrame(frameId);
             if (idleId !== undefined) window.cancelIdleCallback(idleId);
             if (timeoutId !== undefined) window.clearTimeout(timeoutId);
         };

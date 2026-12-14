@@ -5,6 +5,8 @@ import { useGLTF, View } from "@react-three/drei";
 import { techStackIcons } from "../../../constants";
 import { TechIconModel } from "./TechIcon";
 
+useGLTF.setDecoderPath("/draco/");
+
 interface TechStackCanvasProps {
     iconRefs: RefObject<HTMLDivElement | null>[];
 }

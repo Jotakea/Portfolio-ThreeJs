@@ -1,11 +1,15 @@
 import { useGLTF } from "@react-three/drei";
+import { useThree } from "@react-three/fiber";
 import { useEffect } from "react";
 import { Mesh, MeshStandardMaterial, type Object3D } from "three";
 import type { TechStackIcon } from "../../../constants";
 
+useGLTF.setDecoderPath("/draco/");
+
 export const TechIconModel = ({ model }: { model: TechStackIcon }) => {
     const result = useGLTF(model.modelPath);
     const scene = Array.isArray(result) ? result[0].scene : result.scene;
+    const invalidate = useThree((state) => state.invalidate);
 
     useEffect(() => {
         if (model.name === "Interactive Developer") {
@@ -15,7 +19,8 @@ export const TechIconModel = ({ model }: { model: TechStackIcon }) => {
                 }
             });
         }
-    }, [scene, model.name]);
+        invalidate();
+    }, [scene, model.name, invalidate]);
 
     return (
         <>
