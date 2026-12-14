@@ -116,6 +116,18 @@ const logoIconsList1 = [
     name: "Symfony",
   },
   {
+    iconName: "SiDjango",
+    name: "Django",
+  },
+  {
+    iconName: "SiLaravel",
+    name: "Laravel",
+  },
+  {
+    iconName: "Si.NET",
+    name: ".NET",
+  },
+  {
     iconName: "SiJavascript",
     name: "JavaScript",
   },
@@ -145,6 +157,10 @@ const logoIconsList2 = [
   {
     iconName: "SiNodedotjs",
     name: "Node.js",
+  },
+  {
+    iconName: "SiKubernetes",
+    name: "Kubernetes",
   },
   {
     iconName: "SiExpress",
@@ -316,6 +332,8 @@ const techStackIcons: TechStackIcon[] = [
     rotation: [0, -Math.PI / 4, 0],
   },
 ];
+
+const CV = "https://drive.google.com/file/d/1LdIAir7wbXgRlU8h3SPNigz67ohpNNXB/view?usp=sharing"
 
 const expCards = [
   {
@@ -512,4 +530,5 @@ export {
   techStackIcons,
   techStackImgs,
   navLinks,
+  CV
 };

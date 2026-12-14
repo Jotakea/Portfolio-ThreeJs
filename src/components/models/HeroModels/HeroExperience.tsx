@@ -5,7 +5,6 @@ import { Room } from "./Room";
 import HeroLights from "./HeroLights";
 
 const HeroExperience = () => {
-    const isTablet = useMediaQuery({ query: "(max-width: 1024px)" });
     const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
     return (
         <Canvas
@@ -16,7 +15,7 @@ const HeroExperience = () => {
         >
             <OrbitControls
                 enablePan={false}
-                enableZoom={!isTablet && !isMobile}
+                enableZoom={false}
                 maxDistance={20}
                 minDistance={5}
                 minPolarAngle={Math.PI / 5}

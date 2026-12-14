@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, refreshScrollTriggers } from "../lib/gsap";
 import TitleHeader from "../components/TitleHeader";
 import LazyVisible from "../components/LazyVisible";
-import { techStackIcons } from "../constants";
+import { techStackIcons, CV } from "../constants";
 
 const TechStackCanvas = lazy(
     () => import("../components/models/techLogos/TechStackCanvas")
@@ -77,7 +77,7 @@ const TechStack = () => {
                 </div>
                 <div className="flex-center pt-20">
                     <a
-                        href="https://drive.google.com/file/d/1p3kFklJMV6QYUbQTXDjVO2RLYtsu3yRZ/view?usp=sharing"
+                        href={CV}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="cta-wrapper md:w-80 md:h-16 w-60 h-12"
