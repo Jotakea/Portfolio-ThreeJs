@@ -1,216 +1,133 @@
-import * as THREE from 'three'
-import { useRef, useMemo } from "react";
+import { MeshPhongMaterial, MeshStandardMaterial } from 'three'
+import type { Material, Mesh } from 'three'
+import { useMemo } from "react";
 import { useGLTF, useTexture } from '@react-three/drei'
 import type { GLTF } from 'three-stdlib'
-import { EffectComposer, SelectiveBloom } from "@react-three/postprocessing";
-import { BlendFunction } from "postprocessing";
 
 type GLTFResult = GLTF & {
   nodes: {
-    _________6_blinn1_0: THREE.Mesh
-    body1_blinn1_0: THREE.Mesh
-    cabin_blinn1_0: THREE.Mesh
-    chair_body_blinn1_0: THREE.Mesh
-    comp_blinn1_0: THREE.Mesh
-    emis_lambert1_0: THREE.Mesh
-    handls_blinn1_0: THREE.Mesh
-    keyboard_blinn1_0: THREE.Mesh
-    kovrik_blinn1_0: THREE.Mesh
-    lamp_bl_blinn1_0: THREE.Mesh
-    lamp_white_blinn1_0: THREE.Mesh
-    miuse_blinn1_0: THREE.Mesh
-    monitor2_blinn1_0: THREE.Mesh
-    monitor3_blinn1_0: THREE.Mesh
-    pCylinder5_blinn1_0: THREE.Mesh
-    pillows_blinn1_0: THREE.Mesh
-    polySurface53_blinn1_0: THREE.Mesh
-    radiator_blinn1_0: THREE.Mesh
-    radiator_blinn1_0001: THREE.Mesh
-    railing_blinn1_0: THREE.Mesh
-    red_bttns_blinn1_0: THREE.Mesh
-    red_vac_blinn1_0: THREE.Mesh
-    stylus_blinn1_0: THREE.Mesh
-    table_blinn1_0: THREE.Mesh
-    tablet_blinn1_0: THREE.Mesh
-    triangle_blinn1_0: THREE.Mesh
-    vac_black_blinn1_0: THREE.Mesh
-    vacuum1_blinn1_0: THREE.Mesh
-    vacuumgrey_blinn1_0: THREE.Mesh
-    vires_blinn1_0: THREE.Mesh
-    window_blinn1_0: THREE.Mesh
-    window4_phong1_0: THREE.Mesh
+    _________6_blinn1_0: Mesh
+    body1_blinn1_0: Mesh
+    cabin_blinn1_0: Mesh
+    chair_body_blinn1_0: Mesh
+    comp_blinn1_0: Mesh
+    emis_lambert1_0: Mesh
+    handls_blinn1_0: Mesh
+    keyboard_blinn1_0: Mesh
+    kovrik_blinn1_0: Mesh
+    lamp_bl_blinn1_0: Mesh
+    lamp_white_blinn1_0: Mesh
+    miuse_blinn1_0: Mesh
+    monitor2_blinn1_0: Mesh
+    monitor3_blinn1_0: Mesh
+    pCylinder5_blinn1_0: Mesh
+    pillows_blinn1_0: Mesh
+    polySurface53_blinn1_0: Mesh
+    radiator_blinn1_0: Mesh
+    radiator_blinn1_0001: Mesh
+    railing_blinn1_0: Mesh
+    red_bttns_blinn1_0: Mesh
+    red_vac_blinn1_0: Mesh
+    stylus_blinn1_0: Mesh
+    table_blinn1_0: Mesh
+    tablet_blinn1_0: Mesh
+    triangle_blinn1_0: Mesh
+    vac_black_blinn1_0: Mesh
+    vacuum1_blinn1_0: Mesh
+    vacuumgrey_blinn1_0: Mesh
+    vires_blinn1_0: Mesh
+    window_blinn1_0: Mesh
+    window4_phong1_0: Mesh
   }
   materials: {
-    blinn1: THREE.MeshStandardMaterial
-    lambert1: THREE.MeshStandardMaterial
-    phong1: THREE.MeshStandardMaterial
+    blinn1: MeshStandardMaterial
+    lambert1: MeshStandardMaterial
+    phong1: MeshStandardMaterial
   }
 }
 
 export function Room(props: React.JSX.IntrinsicElements['group']) {
-  const { nodes, materials } = useGLTF('/models/optimized-room.glb') as unknown as GLTFResult
-  const screensRef = useRef<THREE.Group>(null);
-  const matcapTexture = useTexture('/images/textures/mat1.png');
-  const screens = useMemo(() => screensRef.current ? [screensRef.current] : [], [screensRef.current]);
+  const { nodes, materials: gltfMaterials } = useGLTF(
+    '/models/optimized-room.meshopt.glb'
+  ) as unknown as GLTFResult
+  const matcapTexture = useTexture('/images/textures/mat1.webp');
 
-  const curtainMaterial = new THREE.MeshPhongMaterial({
-    color: "#d90429",
-  });
+  const localMaterials = useMemo(() => ({
+    curtain: new MeshPhongMaterial({
+      color: "#d90429",
+    }),
+    body: new MeshPhongMaterial({
+      map: matcapTexture,
+    }),
+    table: new MeshPhongMaterial({
+      color: "#582f0e",
+    }),
+    radiator: new MeshPhongMaterial({
+      color: "#fff",
+    }),
+    comp: new MeshStandardMaterial({
+      color: "#fff",
+    }),
+    pillow: new MeshPhongMaterial({
+      color: "#8338ec",
+    }),
+    chair: new MeshPhongMaterial({
+      color: "#000",
+    }),
+  }), [matcapTexture]);
 
-  const bodyMaterial = new THREE.MeshPhongMaterial({
-    map: matcapTexture,
-  });
-
-  const tableMaterial = new THREE.MeshPhongMaterial({
-    color: "#582f0e",
-  });
-
-  const radiatorMaterial = new THREE.MeshPhongMaterial({
-    color: "#fff",
-  });
-
-  const compMaterial = new THREE.MeshStandardMaterial({
-    color: "#fff",
-  });
-
-  const pillowMaterial = new THREE.MeshPhongMaterial({
-    color: "#8338ec",
-  });
-
-  const chairMaterial = new THREE.MeshPhongMaterial({
-    color: "#000",
-  });
+  const meshEntries = useMemo<Array<[keyof GLTFResult['nodes'], Material]>>(() => [
+    ['_________6_blinn1_0', localMaterials.curtain],
+    ['body1_blinn1_0', localMaterials.body],
+    ['cabin_blinn1_0', localMaterials.table],
+    ['chair_body_blinn1_0', localMaterials.chair],
+    ['comp_blinn1_0', localMaterials.comp],
+    ['emis_lambert1_0', gltfMaterials.lambert1],
+    ['handls_blinn1_0', gltfMaterials.blinn1],
+    ['keyboard_blinn1_0', gltfMaterials.blinn1],
+    ['kovrik_blinn1_0', gltfMaterials.blinn1],
+    ['lamp_bl_blinn1_0', gltfMaterials.blinn1],
+    ['lamp_white_blinn1_0', gltfMaterials.blinn1],
+    ['miuse_blinn1_0', gltfMaterials.blinn1],
+    ['monitor2_blinn1_0', gltfMaterials.blinn1],
+    ['monitor3_blinn1_0', gltfMaterials.blinn1],
+    ['pCylinder5_blinn1_0', gltfMaterials.blinn1],
+    ['pillows_blinn1_0', localMaterials.pillow],
+    ['polySurface53_blinn1_0', gltfMaterials.blinn1],
+    ['radiator_blinn1_0', localMaterials.radiator],
+    ['radiator_blinn1_0001', gltfMaterials.blinn1],
+    ['railing_blinn1_0', gltfMaterials.blinn1],
+    ['red_bttns_blinn1_0', gltfMaterials.blinn1],
+    ['red_vac_blinn1_0', gltfMaterials.blinn1],
+    ['stylus_blinn1_0', gltfMaterials.blinn1],
+    ['table_blinn1_0', localMaterials.table],
+    ['tablet_blinn1_0', gltfMaterials.blinn1],
+    ['triangle_blinn1_0', gltfMaterials.blinn1],
+    ['vac_black_blinn1_0', gltfMaterials.blinn1],
+    ['vacuum1_blinn1_0', gltfMaterials.blinn1],
+    ['vacuumgrey_blinn1_0', gltfMaterials.blinn1],
+    ['vires_blinn1_0', gltfMaterials.blinn1],
+    ['window_blinn1_0', gltfMaterials.blinn1],
+    ['window4_phong1_0', gltfMaterials.phong1],
+  ], [localMaterials, gltfMaterials]);
 
   return (
     <group {...props} dispose={null}>
-      <EffectComposer>
-        <SelectiveBloom
-          selection={screens}
-          intensity={1.5} // Strength of the bloom
-          luminanceThreshold={0.2} // Minimum luminance needed
-          luminanceSmoothing={0.9} // Smooth transition
-          blendFunction={BlendFunction.ADD} // How it blends
-        />
-      </EffectComposer>
-      <mesh
-        geometry={nodes._________6_blinn1_0.geometry}
-        material={curtainMaterial}
-      />
-      <mesh geometry={nodes.body1_blinn1_0.geometry} material={bodyMaterial} />
-      <mesh geometry={nodes.cabin_blinn1_0.geometry} material={tableMaterial} />
-      <mesh
-        geometry={nodes.chair_body_blinn1_0.geometry}
-        material={chairMaterial}
-      />
-      <mesh geometry={nodes.comp_blinn1_0.geometry} material={compMaterial} />
-      <mesh
-        ref={screensRef}
-        geometry={nodes.emis_lambert1_0.geometry}
-        material={materials.lambert1}
-      />
-      <mesh
-        geometry={nodes.handls_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.keyboard_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.kovrik_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.lamp_bl_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.lamp_white_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.miuse_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.monitor2_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.monitor3_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.pCylinder5_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.pillows_blinn1_0.geometry}
-        material={pillowMaterial}
-      />
-      <mesh
-        geometry={nodes.polySurface53_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.radiator_blinn1_0.geometry}
-        material={radiatorMaterial}
-      />
-      <mesh
-        geometry={nodes.radiator_blinn1_0001.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.railing_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.red_bttns_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.red_vac_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.stylus_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh geometry={nodes.table_blinn1_0.geometry} material={tableMaterial} />
-      <mesh
-        geometry={nodes.tablet_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.triangle_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.vac_black_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.vacuum1_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.vacuumgrey_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.vires_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.window_blinn1_0.geometry}
-        material={materials.blinn1}
-      />
-      <mesh
-        geometry={nodes.window4_phong1_0.geometry}
-        material={materials.phong1}
-      />
+      {meshEntries.map(([nodeKey, material]) => {
+        const node = nodes[nodeKey];
+        return (
+          <mesh
+            key={nodeKey}
+            geometry={node.geometry}
+            material={material}
+            position={node.position}
+            rotation={node.rotation}
+            scale={node.scale}
+          />
+        );
+      })}
     </group>
   );
 }
 
-useGLTF.preload('/models/optimized-room.glb')
+useGLTF.preload('/models/optimized-room.meshopt.glb')

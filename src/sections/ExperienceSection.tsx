@@ -1,12 +1,9 @@
-import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { gsap, ScrollTrigger, refreshScrollTriggers } from "../lib/gsap";
 import { expCards } from "../constants";
 import TitleHeader from "../components/TitleHeader";
 import GlowCard from "../components/GlowCard";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Experience = () => {
     useGSAP(() => {
@@ -38,29 +35,26 @@ const Experience = () => {
 
         // Animate the timeline height as the user scrolls
         // from the top of the timeline to 70% down the screen
-        // The timeline height should scale down from 1 to 0
-        // as the user scrolls up the screen
-        gsap.to(".timeline", {
-            // Set the origin of the animation to the bottom of the timeline
-            transformOrigin: "bottom bottom",
-            // Animate the timeline height over 1 second
-            ease: "power1.inOut",
-            // Trigger the animation when the timeline is at the top of the screen
-            // and end it when the timeline is at 70% down the screen
-            scrollTrigger: {
-                trigger: ".timeline",
+        const timelines = gsap.utils.toArray<HTMLElement>(".timeline");
+        const timelineTrigger = document.querySelector<HTMLElement>(".timeline-trigger");
+        if (timelines.length && timelineTrigger) {
+            gsap.set(timelines, { transformOrigin: "bottom bottom" });
+            const setScales = timelines.map((timeline) =>
+                gsap.quickTo(timeline, "scaleY", {
+                    duration: 0.25,
+                    ease: "power1.out",
+                })
+            );
+            ScrollTrigger.create({
+                trigger: timelineTrigger,
                 start: "top center",
                 end: "70% center",
-                // Update the animation as the user scrolls
                 onUpdate: (self) => {
-                    // Scale the timeline height as the user scrolls
-                    // from 1 to 0 as the user scrolls up the screen
-                    gsap.to(".timeline", {
-                        scaleY: 1 - self.progress,
-                    });
+                    const scale = 1 - self.progress;
+                    setScales.forEach((setScale) => setScale(scale));
                 },
-            },
-        });
+            });
+        }
 
         // Loop through each expText element and animate them in
         // as the user scrolls to each text element
@@ -87,15 +81,19 @@ const Experience = () => {
                 },
             });
         }, "<"); // position parameter - insert at the start of the animation
+
+        refreshScrollTriggers();
     }, []);
 
     return (
         <section
             id="experience"
             className="flex-center md:mt-40 mt-20 section-padding xl:px-0"
+            aria-labelledby="experience-title"
         >
             <div className="w-full h-full md:px-20 px-5">
                 <TitleHeader
+                    id="experience-title"
                     title="Professional Work Experience"
                     sub="💼 My Career Overview"
                 />
@@ -106,22 +104,37 @@ const Experience = () => {
                                 <div className="xl:w-2/6">
                                     <GlowCard card={card} index={index} key={card.title}>
                                         <div>
-                                            <img src={card.imgPath} alt="exp-img" />
+                                            <img
+                                                src={card.imgPath}
+                                                alt=""
+                                                width={card.imgWidth}
+                                                height={card.imgHeight}
+                                                loading="lazy"
+                                            />
                                         </div>
                                     </GlowCard>
                                 </div>
                                 <div className="xl:w-4/6">
                                     <div className="flex items-start">
                                         <div className="timeline-wrapper">
+                                            {index === 0 && (
+                                                <div className="timeline-trigger" aria-hidden="true" />
+                                            )}
                                             <div className="timeline" />
                                             <div className="gradient-line w-1 h-full" />
                                         </div>
                                         <div className="expText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
                                             <div className="timeline-logo">
-                                                <img src={card.logoPath} alt="logo" />
+                                                <img
+                                                    src={card.logoPath}
+                                                    alt=""
+                                                    width={card.logoWidth}
+                                                    height={card.logoHeight}
+                                                    loading="lazy"
+                                                />
                                             </div>
                                             <div>
-                                                <h1 className="font-semibold text-3xl">{card.title}</h1>
+                                                <h3 className="font-semibold text-3xl">{card.title}</h3>
                                                 <p className="my-5 text-white-50">
                                                     🗓️&nbsp;{card.date}
                                                 </p>
@@ -141,12 +154,15 @@ const Experience = () => {
                                                     <p className="text-[#839CB5] italic">
                                                         Skills
                                                     </p>
-                                                    <ul className="ms-5 my-5 flex flex-row flex-wrap gap-3 text-white-50">
+                                                    <ul className="list-none ms-5 my-5 flex flex-row flex-wrap gap-3 text-white-50">
                                                         {card.skills.map(
                                                             (skill, skillIndex) => (
-                                                                <div key={`${card.title}-skill-${skillIndex}`} className="hero-badge">
-                                                                    <p>{skill}</p>
-                                                                </div>
+                                                                <li
+                                                                    key={`${card.title}-skill-${skillIndex}`}
+                                                                    className="hero-badge"
+                                                                >
+                                                                    {skill}
+                                                                </li>
                                                             )
                                                         )}
                                                     </ul>

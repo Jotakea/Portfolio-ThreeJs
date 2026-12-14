@@ -1,9 +1,10 @@
-import { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import { lazy, Suspense, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import toast, { Toaster } from "react-hot-toast";
 
 import TitleHeader from "../components/TitleHeader";
-import ContactExperience from "../components/models/Contact/ContactExperience";
+import LazyVisible from "../components/LazyVisible";
+
+const ContactExperience = lazy(() => import("../components/models/Contact/ContactExperience"));
 
 const Contact = () => {
     const formRef = useRef<HTMLFormElement>(null);
@@ -14,12 +15,12 @@ const Contact = () => {
         message: "",
     });
 
-    const handleChange = (e: any) => {
+    const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setForm({ ...form, [name]: value });
     };
 
-    const handleSubmit = async (e: any) => {
+    const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         if (!formRef.current) {
             console.error("Form ref is not attached");
@@ -28,6 +29,7 @@ const Contact = () => {
         setLoading(true); // Show loading state
 
         try {
+            const emailjs = (await import("@emailjs/browser")).default;
             await toast.promise(
                 emailjs.sendForm(
                     import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
@@ -56,7 +58,11 @@ const Contact = () => {
     };
 
     return (
-        <section id="contact" className="flex-center section-padding relative">
+        <section
+            id="contact"
+            className="flex-center section-padding relative"
+            aria-labelledby="contact-title"
+        >
             <Toaster
                 position="bottom-center"
                 toastOptions={{
@@ -84,6 +90,7 @@ const Contact = () => {
             />
             <div className="w-full h-full md:px-10 px-5">
                 <TitleHeader
+                    id="contact-title"
                     title="Get in Touch – Let’s Connect"
                     sub="💬 Have questions or ideas? Let’s talk! 🚀"
                 />
@@ -104,6 +111,7 @@ const Contact = () => {
                                         value={form.name}
                                         onChange={handleChange}
                                         placeholder="What’s your good name?"
+                                        autoComplete="name"
                                         required
                                     />
                                 </div>
@@ -117,6 +125,7 @@ const Contact = () => {
                                         value={form.email}
                                         onChange={handleChange}
                                         placeholder="What’s your email address?"
+                                        autoComplete="email"
                                         required
                                     />
                                 </div>
@@ -141,7 +150,12 @@ const Contact = () => {
                                             {loading ? "Sending..." : "Send Message"}
                                         </p>
                                         <div className="arrow-wrapper">
-                                            <img src="/images/arrow-right.svg" alt="arrow" />
+                                            <img
+                                                src="/images/arrow-right.svg"
+                                                alt=""
+                                                width={20}
+                                                height={20}
+                                            />
                                         </div>
                                     </div>
                                 </button>
@@ -150,7 +164,11 @@ const Contact = () => {
                     </div>
                     <div className="xl:col-span-7 min-h-96">
                         <div className="bg-[#7f6b4b] w-full h-full hover:cursor-grab rounded-3xl overflow-hidden">
-                            <ContactExperience />
+                            <LazyVisible className="h-full w-full">
+                                <Suspense fallback={null}>
+                                    <ContactExperience />
+                                </Suspense>
+                            </LazyVisible>
                         </div>
                     </div>
                 </div>

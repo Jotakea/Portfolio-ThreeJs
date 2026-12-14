@@ -42,47 +42,53 @@ const counterItems = [
 
 const projects = [
 
-{
-  id: 1,
-  title: "GuestClic – Smart Hospitality Platform",
-  imgPath: "/images/project4.png",
-  description: "An AI-powered SaaS hospitality platform that transforms the hotel guest experience through QR-based access to services without requiring an application download. Guests can submit requests, place orders, contact reception, and receive assistance, while hotel administrators manage operations, guests, and performance through a centralized dashboard.",
-  link: "https://github.com/",
-  backgroundColor: "bg-[#E5F0FF]",
-  iconLists: [
-    "/images/logos/react.png",
-    "/images/logos/node.png",
-    "/images/logos/mongodb.png",
-    "/images/logos/docker.png",
-    "/images/logos/git.svg",
-  ],
-},
+  {
+    id: 1,
+    title: "GuestClic – Smart Hospitality Platform",
+    imgPath: "/images/project4.webp",
+    imgWidth: 737,
+    imgHeight: 622,
+    description: "An AI-powered SaaS hospitality platform that transforms the hotel guest experience through QR-based access to services without requiring an application download. Guests can submit requests, place orders, contact reception, and receive assistance, while hotel administrators manage operations, guests, and performance through a centralized dashboard.",
+    link: "https://github.com/",
+    backgroundColor: "bg-[#E5F0FF]",
+    iconLists: [
+      "/images/logos/react.webp",
+      "/images/logos/node.webp",
+      "/images/logos/mongodb.webp",
+      "/images/logos/docker.webp",
+      "/images/logos/git.svg",
+    ],
+  },
 
   {
     id: 2,
     title: "Time and Employee Management Application",
-    imgPath: "/images/project1.png",
+    imgPath: "/images/project1.webp",
+    imgWidth: 448,
+    imgHeight: 378,
     description: "An application that allows employees to clock in and out, manage their schedules, and submit complaints, while enabling employers to monitor attendance, track performance, and oversee workforce activities.",
     link: "https://github.com/",
     backgroundColor: "bg-[#C0EAFF]",
     iconLists: [
-      "/images/logos/react.png",
+      "/images/logos/react.webp",
       "/images/logos/django.svg",
-      "/images/logos/Postgre.png",
+      "/images/logos/Postgre.webp",
       "/images/logos/git.svg",
-      "/images/logos/docker.png",
+      "/images/logos/docker.webp",
     ],
   },
   {
     id: 3,
     title: "Protection Agency Consultation booking App",
-    imgPath: "/images/project3.png",
+    imgPath: "/images/project3.webp",
+    imgWidth: 413,
+    imgHeight: 323,
     description: "",
     link: "https://github.com/",
     backgroundColor: "image-wrapper bg-[#2A5172]",
     iconLists: [
-      "/images/logos/react.png",
-      "/images/logos/node.png",
+      "/images/logos/react.webp",
+      "/images/logos/node.webp",
       "/images/logos/git.svg",
     ],
   }
@@ -271,7 +277,14 @@ const techStackImgs = [
   },
 ];
 
-const techStackIcons = [
+export type TechStackIcon = {
+  name: string;
+  modelPath: string;
+  scale: number;
+  rotation: [number, number, number];
+};
+
+const techStackIcons: TechStackIcon[] = [
   {
     name: "Frontend Developer",
     modelPath: "/models/react_logo-transformed.glb",
@@ -308,7 +321,11 @@ const expCards = [
   {
     review: "Mohamed demonstrated strong full-stack development skills and a proactive approach to problem-solving, contributing to the development of an AI-powered hospitality platform that streamlines hotel operations and enhances the guest experience.",
     imgPath: "/images/logos/work/ipact.png",
+    imgWidth: 71,
+    imgHeight: 40,
     logoPath: "/images/logos/work/ip.png",
+    logoWidth: 50,
+    logoHeight: 50,
     title: "Full-Stack Developer Intern, IPACT Consult",
     date: "February 2026 - August 2026",
     responsibilities: [
@@ -336,7 +353,11 @@ const expCards = [
   {
     review: "Mohamed brought creativity and technical expertise to the team, significantly improving our frontend performance. His work has been invaluable in delivering faster experiences.",
     imgPath: "/images/logos/work/3sspring.png",
+    imgWidth: 160,
+    imgHeight: 40,
     logoPath: "/images/logos/work/3s.png",
+    logoWidth: 50,
+    logoHeight: 50,
     title: "Intern, 3SSpring Tunisia",
     date: "July 2025 - August 2025",
     responsibilities: [
@@ -349,7 +370,11 @@ const expCards = [
   {
     review: "Mohamed contributions to the web application has been outstanding. He approaches challenges with a problem-solving mindset.",
     imgPath: "/images/logos/work/soretrak.png",
+    imgWidth: 85,
+    imgHeight: 77,
     logoPath: "/images/logos/work/sor.png",
+    logoWidth: 50,
+    logoHeight: 50,
     title: "Intern, SORETRAK Tunisia",
     date: "July 2024 - August 2024",
     responsibilities: [
@@ -362,7 +387,11 @@ const expCards = [
   {
     review: "Mohamed work on the mobile app brought a high level of quality and efficiency. He delivered a solution that enhanced our mobile experience & meet our product goals.",
     imgPath: "/images/logos/work/euro.png",
+    imgWidth: 160,
+    imgHeight: 40,
     logoPath: "/images/logos/work/etc.png",
+    logoWidth: 50,
+    logoHeight: 50,
     title: "Intern, Euro Tech Conseil Tunisia",
     date: "February 2023 - June 2023",
     responsibilities: [
@@ -379,6 +408,8 @@ const education = [
     title: "Master’s degree in software engineering",
     date: "September 2023 - present",
     imgPath: "/images/logos/ed/esprit.png",
+    imgWidth: 50,
+    imgHeight: 50,
     school: "Private Higher School of Engineering and Technology - ESPRIT",
     description: "Advancing my expertise in software engineering with a strong focus on scalable systems design, agile development, and real-world application of modern technologies."
   },
@@ -386,6 +417,8 @@ const education = [
     title: "Bachelor's degree in computer systems engineering (IOT / Embedded systems)",
     date: "September 2020- June 2023",
     imgPath: "/images/logos/ed/issat.png",
+    imgWidth: 50,
+    imgHeight: 50,
     school: "Higher Institute of Applied Sciences and Technology of Kairouan.",
     description: "learned the basics of computer systems engineering and its applications in the real world."
   }

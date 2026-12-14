@@ -7,6 +7,7 @@ interface ButtonProps {
 const Button = ({ text, className, id }: ButtonProps) => {
     return (
         <a
+            href="#work"
             onClick={(e) => {
                 e.preventDefault(); // Stop the link from jumping instantly
 
@@ -30,7 +31,12 @@ const Button = ({ text, className, id }: ButtonProps) => {
                 <div className="bg-circle" />
                 <p className="text">{text}</p>
                 <div className="arrow-wrapper">
-                    <img src="/images/arrow-down.svg" alt="arrow" />
+                    <img
+                        src="/images/arrow-down.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                    />
                 </div>
             </div>
         </a>

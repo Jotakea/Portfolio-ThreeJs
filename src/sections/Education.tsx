@@ -1,39 +1,33 @@
-import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { gsap, ScrollTrigger, refreshScrollTriggers } from "../lib/gsap";
 import { education } from "../constants";
 import TitleHeader from "../components/TitleHeader";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Education = () => {
     useGSAP(() => {
         // Animate the timeline height as the user scrolls
         // from the top of the timeline to 70% down the screen
-        // The timeline height should scale down from 1 to 0
-        // as the user scrolls up the screen
-        gsap.to(".timeline-ed", {
-            // Set the origin of the animation to the bottom of the timeline
-            transformOrigin: "bottom bottom",
-            // Animate the timeline height over 1 second
-            ease: "power1.inOut",
-            // Trigger the animation when the timeline is at the top of the screen
-            // and end it when the timeline is at 70% down the screen
-            scrollTrigger: {
-                trigger: ".timeline-ed",
+        const timelines = gsap.utils.toArray<HTMLElement>(".timeline-ed");
+        const timelineTrigger = document.querySelector<HTMLElement>(".timeline-ed-trigger");
+        if (timelines.length && timelineTrigger) {
+            gsap.set(timelines, { transformOrigin: "bottom bottom" });
+            const setScales = timelines.map((timeline) =>
+                gsap.quickTo(timeline, "scaleY", {
+                    duration: 0.25,
+                    ease: "power1.out",
+                })
+            );
+            ScrollTrigger.create({
+                trigger: timelineTrigger,
                 start: "top center",
                 end: "70% center",
-                // Update the animation as the user scrolls
                 onUpdate: (self) => {
-                    // Scale the timeline height as the user scrolls
-                    // from 1 to 0 as the user scrolls up the screen
-                    gsap.to(".timeline-ed", {
-                        scaleY: 1 - self.progress,
-                    });
+                    const scale = 1 - self.progress;
+                    setScales.forEach((setScale) => setScale(scale));
                 },
-            },
-        });
+            });
+        }
 
         // Loop through each edText element and animate them in
         // as the user scrolls to each text element
@@ -60,23 +54,30 @@ const Education = () => {
                 },
             });
         }, "<"); // position parameter - insert at the start of the animation
+
+        refreshScrollTriggers();
     }, []);
 
     return (
         <section
             id="education"
             className="flex-center md:mt-40 mt-20 section-padding xl:px-0"
+            aria-labelledby="education-title"
         >
             <div className="w-full h-full md:px-20 px-5">
                 <TitleHeader
+                    id="education-title"
                     title="Education"
                     sub="🎓 My Education Overview"
                 />
                 <div className="mt-32 relative">
                     <div className="relative z-50 xl:space-y-32 space-y-10">
-                        {education.map((card) => (
+                        {education.map((card, index) => (
                             <div key={card.title} className="exp-card-wrapper">
                                 <div className="timeline-ed-wrapper">
+                                    {index === 0 && (
+                                        <div className="timeline-ed-trigger" aria-hidden="true" />
+                                    )}
                                     <div className="timeline-ed" />
                                     <div className="gradient-line-ed w-1 h-full" />
                                 </div>
@@ -84,11 +85,17 @@ const Education = () => {
 
                                     <div className="edText flex xl:gap-20 md:gap-10 gap-5 relative z-20">
                                         <div className="timeline-logo ">
-                                            <img src={card.imgPath} alt="logo" />
+                                            <img
+                                                src={card.imgPath}
+                                                alt=""
+                                                width={card.imgWidth}
+                                                height={card.imgHeight}
+                                                loading="lazy"
+                                            />
                                         </div>
                                         <div>
-                                            <h1 className="font-semibold text-3xl">{card.title}</h1>
-                                            <h1 className="font-semibold text-2xl my-5 text-white-50">{card.school}</h1>
+                                            <h3 className="font-semibold text-3xl">{card.title}</h3>
+                                            <h4 className="font-semibold text-2xl my-5 text-white-50">{card.school}</h4>
                                             <p className="my-5 text-white-50">
                                                 🗓️&nbsp;{card.date}
                                             </p>

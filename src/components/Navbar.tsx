@@ -7,36 +7,47 @@ const NavBar = () => {
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
-        // create an event listener for when the user scrolls
+        let frame = 0;
+
         const handleScroll = () => {
-            // check if the user has scrolled down at least 10px
-            // if so, set the state to true
-            const isScrolled = window.scrollY > 10;
-            setScrolled(isScrolled);
+            if (frame) return;
+
+            frame = window.requestAnimationFrame(() => {
+                frame = 0;
+                setScrolled(window.scrollY > 10);
+            });
         };
 
-        // add the event listener to the window
-        window.addEventListener("scroll", handleScroll);
+        window.addEventListener("scroll", handleScroll, { passive: true });
+        handleScroll();
 
-        // cleanup the event listener when the component is unmounted
-        return () => window.removeEventListener("scroll", handleScroll);
+        return () => {
+            window.removeEventListener("scroll", handleScroll);
+            if (frame) window.cancelAnimationFrame(frame);
+        };
     }, []);
 
     return (
         <header className={`navbar ${scrolled ? "scrolled" : "not-scrolled"}`}>
             <div className="inner">
                 <a href="#hero" className="logo flex items-center gap-2">
-                    <img className="size-9" src="/images/favicon.png" alt="logo" />
+                    <img
+                        className="size-9"
+                        src="/images/favicon-64x64.webp"
+                        alt=""
+                        width={36}
+                        height={36}
+                    />
                     Mohamed Nacer Adhoum
                 </a>
                 <div className="flex items-center gap-5">
-                    <nav className="desktop">
+                    <nav className="desktop" aria-label="Primary">
                         <ul>
                             {navLinks.map(({ link, name }) => (
                                 <li key={name} className="group">
                                     <a href={link}>
                                         <span>{name}</span>
-                                        <span className="underline" />
+                                        <span className="underline" aria-hidden="true" />
                                     </a>
                                 </li>
                             ))}
